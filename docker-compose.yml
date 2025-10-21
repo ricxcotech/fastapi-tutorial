@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  api:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Mount project directory for live code reload during development (optional)
+    # Comment out in production to get a clean image
+    volumes:
+      - ./:/usr/src/app
+    environment:
+      - PYTHONUNBUFFERED=1
